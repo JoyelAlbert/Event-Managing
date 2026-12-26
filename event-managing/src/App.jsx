@@ -16,23 +16,26 @@ const services = [
 ];
 
 const galleryImages = [
-  ["https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85", "Wedding reception with warm lights"],
-  ["https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85", "DJ performing at a concert"],
-  ["https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=85", "Live music event with a crowd"],
-  ["https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1200&q=85", "Elegant table setting for a celebration"],
-  ["https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=85", "Friends celebrating together"],
-  ["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85", "Formal banquet event space"],
+  { image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85", alt: "Wedding reception with warm lights", title: "A night to remember", category: "Weddings" },
+  { image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85", alt: "DJ performing at a concert", title: "After-dark energy", category: "Live" },
+  { image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=85", alt: "Live music event with a crowd", title: "All together, in tune", category: "Live" },
+  { image: "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1200&q=85", alt: "Elegant table setting for a celebration", title: "The little details", category: "Celebrations" },
+  { image: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=85", alt: "Friends celebrating together", title: "Made for your people", category: "Celebrations" },
+  { image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85", alt: "Formal banquet event space", title: "Room for big ideas", category: "Corporate" },
 ];
 
 const stats = [
-  ["500+", "Events Managed"],
-  ["50K+", "Guests Served"],
-  ["150+", "Clients"],
-  ["10+", "Years Experience"],
+  [500, "+", "Events Managed"],
+  [50, "K+", "Guests Served"],
+  [150, "+", "Clients"],
+  [10, "+", "Years Experience"],
 ];
+
+const galleryFilters = ["All", "Weddings", "Live", "Celebrations", "Corporate"];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [galleryFilter, setGalleryFilter] = useState("All");
 
   useLayoutEffect(() => {
     const motion = gsap.matchMedia();
@@ -40,9 +43,12 @@ function App() {
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
       intro
         .from(".navbar", { y: -24, autoAlpha: 0, duration: 0.65 })
+        .from(".hero-eyebrow", { y: 18, autoAlpha: 0, duration: 0.45 }, "-=0.35")
         .from(".hero-content h1", { y: 42, autoAlpha: 0, duration: 0.85 }, "-=0.25")
         .from(".hero-content p", { y: 20, autoAlpha: 0, duration: 0.6 }, "-=0.4")
         .from(".hero-buttons > *", { y: 16, autoAlpha: 0, duration: 0.5, stagger: 0.12 }, "-=0.3");
+
+      gsap.to(".ticker-track", { xPercent: -50, duration: 24, repeat: -1, ease: "none" });
 
       gsap.utils.toArray(".section-title").forEach((title) => {
         gsap.from(title, {
@@ -54,7 +60,7 @@ function App() {
         });
       });
 
-      [".stat-card", ".service-card", ".gallery-grid img", ".testimonial-card", ".contact-box"].forEach((selector) => {
+      [".stat-card", ".service-card", ".testimonial-card", ".contact-box"].forEach((selector) => {
         gsap.from(selector, {
           y: 32,
           autoAlpha: 0,
@@ -62,6 +68,21 @@ function App() {
           stagger: 0.12,
           ease: "power2.out",
           scrollTrigger: { trigger: selector, start: "top 88%", once: true },
+        });
+      });
+
+      gsap.utils.toArray(".stat-value").forEach((element) => {
+        const counter = { value: 0 };
+        const target = Number(element.dataset.target);
+        gsap.to(counter, {
+          value: target,
+          duration: 1.8,
+          ease: "power2.out",
+          snap: { value: 1 },
+          scrollTrigger: { trigger: element, start: "top 88%", once: true },
+          onUpdate: () => {
+            element.textContent = `${Math.round(counter.value).toLocaleString()}${element.dataset.suffix}`;
+          },
         });
       });
 
@@ -76,11 +97,30 @@ function App() {
       gsap.to(".ambient-orb-two", { x: -45, y: 40, duration: 11, repeat: -1, yoyo: true, ease: "sine.inOut" });
       gsap.to(".ambient-orb-three", { x: 30, y: 45, duration: 13, repeat: -1, yoyo: true, ease: "sine.inOut" });
 
-      const interactiveCards = gsap.utils.toArray(".service-card, .gallery-grid img");
+      gsap.utils.toArray(".parallax-photo").forEach((photo, index) => {
+        gsap.fromTo(photo, { yPercent: index % 2 === 0 ? -12 : 12 }, {
+          yPercent: index % 2 === 0 ? 12 : -12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".parallax-moments",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1,
+          },
+        });
+      });
+
+      const interactiveCards = gsap.utils.toArray(".service-card, .gallery-item");
       const hoverCleanups = interactiveCards.map((card) => {
-        const image = card.matches("img") ? card : card.querySelector("img");
-        const onEnter = () => gsap.to(image, { scale: 1.1, duration: 0.55, ease: "power2.out" });
-        const onLeave = () => gsap.to(image, { scale: 1, duration: 0.65, ease: "power3.out" });
+        const image = card.querySelector("img");
+        const onEnter = () => {
+          gsap.to(image, { scale: 1.08, duration: 0.65, ease: "power3.out" });
+          gsap.to(card, { y: -5, duration: 0.35, ease: "power2.out" });
+        };
+        const onLeave = () => {
+          gsap.to(image, { scale: 1, duration: 0.7, ease: "power3.out" });
+          gsap.to(card, { y: 0, duration: 0.45, ease: "power2.out" });
+        };
 
         card.addEventListener("mouseenter", onEnter);
         card.addEventListener("mouseleave", onLeave);
@@ -96,6 +136,22 @@ function App() {
 
     return () => motion.revert();
   }, []);
+
+  useLayoutEffect(() => {
+    if (galleryFilter === "All") return undefined;
+
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(".gallery-item", { y: 20, autoAlpha: 0 }, {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.45,
+        stagger: 0.07,
+        ease: "power2.out",
+      });
+    });
+    return () => motion.revert();
+  }, [galleryFilter]);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -130,7 +186,8 @@ function App() {
           </div>
           <div className="hero-overlay" />
           <div className="hero-content">
-            <h1>Crafting<span> Extraordinary </span>Events</h1>
+            <p className="hero-eyebrow"><span className="eyebrow-line" /> Events, made personal</p>
+            <h1>Big moments.<br /><span>Beautifully</span> remembered.</h1>
             <p>Weddings • Corporate • Concerts • Birthdays • VIP</p>
             <div className="hero-buttons">
               <a className="primary-btn" href="#contact">Book Consultation</a>
@@ -139,9 +196,32 @@ function App() {
           </div>
         </section>
 
+        <section className="parallax-moments" aria-label="A glimpse of the moments we create">
+          <div className="parallax-shade" />
+          <img className="parallax-photo parallax-photo-one" src={galleryImages[0].image} alt="" aria-hidden="true" />
+          <img className="parallax-photo parallax-photo-two" src={galleryImages[1].image} alt="" aria-hidden="true" />
+          <img className="parallax-photo parallax-photo-three" src={galleryImages[4].image} alt="" aria-hidden="true" />
+          <div className="parallax-copy">
+            <span>From the first detail to the last dance</span>
+            <h2>Some moments<br /><em>stay with you.</em></h2>
+          </div>
+        </section>
+
+        <div className="event-ticker" aria-label="Weddings, live events, celebrations and corporate gatherings">
+          <div className="ticker-track" aria-hidden="true">
+            {[0, 1].map((copy) => (
+              <div className="ticker-set" key={copy}>
+                {["Weddings", "Live events", "Good company", "Big celebrations", "Little details"].map((item) => (
+                  <span key={`${copy}-${item}`}>{item}<i>✳</i></span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         <section className="stats" aria-label="Our experience">
-          {stats.map(([value, label]) => (
-            <div className="stat-card" key={label}><h2>{value}</h2><p>{label}</p></div>
+          {stats.map(([value, suffix, label]) => (
+            <div className="stat-card" key={label}><h2 className="stat-value" data-target={value} data-suffix={suffix}>0{suffix}</h2><p>{label}</p></div>
           ))}
         </section>
 
@@ -162,8 +242,24 @@ function App() {
 
         <section className="gallery" id="gallery">
           <h2 className="section-title">Featured Events</h2>
-          <div className="gallery-grid">
-            {galleryImages.map(([src, alt]) => <img key={src} src={src} alt={alt} loading="lazy" decoding="async" />)}
+          <div className="gallery-toolbar" role="group" aria-label="Filter featured events">
+            {galleryFilters.map((filter) => (
+              <button
+                className={`gallery-filter ${galleryFilter === filter ? "is-active" : ""}`}
+                type="button"
+                key={filter}
+                aria-pressed={galleryFilter === filter}
+                onClick={() => setGalleryFilter(filter)}
+              >{filter}</button>
+            ))}
+          </div>
+          <div className="gallery-grid" aria-live="polite">
+            {galleryImages.filter(({ category }) => galleryFilter === "All" || category === galleryFilter).map(({ image, alt, title, category }, index) => (
+              <a className="gallery-item" href="#contact" key={image} aria-label={`Ask us about ${category.toLowerCase()} events: ${title}`}>
+                <img src={image} alt={alt} loading="lazy" decoding="async" />
+                <span className="gallery-caption"><small>{category} · {String(index + 1).padStart(2, "0")}</small><strong>{title}</strong><i aria-hidden="true">↗</i></span>
+              </a>
+            ))}
           </div>
         </section>
 
@@ -171,7 +267,7 @@ function App() {
           <h2 className="section-title">Client Reviews</h2>
           <div className="testimonial-grid">
             <article className="testimonial-card"><p>Amazing experience and flawless execution.</p><h3>— Sarah</h3></article>
-            <article className="testimonial-card"><p>Best event team we have worked with.</p><h3>— Microsoft Event Lead</h3></article>
+            <article className="testimonial-card"><p>Best event team we have worked with.</p><h3>— Martin</h3></article>
             <article className="testimonial-card"><p>Professional from planning to execution.</p><h3>— David</h3></article>
           </div>
         </section>
