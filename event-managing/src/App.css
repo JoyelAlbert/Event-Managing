@@ -156,6 +156,26 @@
 .nav-links a{color:#fff}
 .nav-links a::after{background:#fff}
 .nav-links a:hover{color:#ffe4e8}
+.review-heading{text-align:center;margin:0 0 42px}
+.review-eyebrow{display:block;margin-bottom:12px;color:#9a2340;text-transform:uppercase;font-size:.72rem;font-weight:700;letter-spacing:.22em}
+.review-heading .section-title{margin-bottom:12px}
+.review-heading>p{color:#76545a}
+.testimonial-grid{max-width:1160px;margin:0 auto}
+.testimonial-card{position:relative;overflow:hidden;padding:30px 30px 26px;border-radius:22px;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.testimonial-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#660c21;transform:scaleY(.25);transform-origin:center;transition:transform .35s ease}
+.testimonial-card:hover{transform:translateY(-7px);box-shadow:0 22px 45px rgba(102,12,33,.14);border-color:rgba(102,12,33,.3)}
+.testimonial-card:hover::before{transform:scaleY(1)}
+.review-card-top{height:45px;display:flex;justify-content:space-between;align-items:flex-start;color:#9b737b;font-size:.68rem;font-weight:700;letter-spacing:.15em}
+.review-quote-icon{font-family:Georgia,'Times New Roman',serif;color:#660c21;font-size:4rem;line-height:.8;transition:transform .35s ease}
+.testimonial-card:hover .review-quote-icon{transform:translateY(-3px) rotate(-7deg)}
+.testimonial-card blockquote{min-height:98px;margin:8px 0 24px;color:#4b2731;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.35}
+.review-author{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(102,12,33,.12);padding-top:17px}
+.review-avatar{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:#660c21;color:#fff4f1;font-family:Georgia,'Times New Roman',serif;font-size:1.1rem}
+.review-author h3{margin:0;color:#660c21;font-size:.9rem;letter-spacing:.01em}
+@media(max-width:768px){
+  .review-heading{margin-bottom:30px}
+  .testimonial-card blockquote{min-height:0}
+}
 .service-overlay{transition:transform .45s ease}
 .service-card:hover .service-overlay{transform:translateY(-6px)}
 .service-card img{will-change:transform}

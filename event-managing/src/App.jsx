@@ -264,11 +264,27 @@ function App() {
         </section>
 
         <section className="testimonials" id="clients">
-          <h2 className="section-title">Client Reviews</h2>
+          <div className="review-heading">
+            <span className="review-eyebrow">Kind words</span>
+            <h2 className="section-title">Client Reviews</h2>
+            <p>A few words from the people behind the moments.</p>
+          </div>
           <div className="testimonial-grid">
-            <article className="testimonial-card"><p>Amazing experience and flawless execution.</p><h3>— Sarah</h3></article>
-            <article className="testimonial-card"><p>Best event team we have worked with.</p><h3>— Martin</h3></article>
-            <article className="testimonial-card"><p>Professional from planning to execution.</p><h3>— David</h3></article>
+            <article className="testimonial-card">
+              <div className="review-card-top"><span>01 / 03</span><span className="review-quote-icon" aria-hidden="true">“</span></div>
+              <blockquote>Amazing experience and flawless execution.</blockquote>
+              <div className="review-author"><span className="review-avatar" aria-hidden="true">S</span><h3>Sarah</h3></div>
+            </article>
+            <article className="testimonial-card">
+              <div className="review-card-top"><span>02 / 03</span><span className="review-quote-icon" aria-hidden="true">“</span></div>
+              <blockquote>Best event team we have worked with.</blockquote>
+              <div className="review-author"><span className="review-avatar" aria-hidden="true">M</span><h3>Martin</h3></div>
+            </article>
+            <article className="testimonial-card">
+              <div className="review-card-top"><span>03 / 03</span><span className="review-quote-icon" aria-hidden="true">“</span></div>
+              <blockquote>Professional from planning to execution.</blockquote>
+              <div className="review-author"><span className="review-avatar" aria-hidden="true">D</span><h3>David</h3></div>
+            </article>
           </div>
         </section>
 
